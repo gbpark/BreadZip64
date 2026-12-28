@@ -1,0 +1,72 @@
+[package]
+name = "breadzip64"
+version = "0.1.3"
+edition = "2024"
+rust-version = "1.99"
+description = "Windows x64용 Rust 기반 압축 프로그램입니다."
+default-run = "BreadZip64"
+
+[[bin]]
+name = "BreadZip64"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "bz64"
+path = "src/bin/bz64.rs"
+
+[features]
+default = ["desktop"]
+desktop = [
+    "dep:egui",
+    "dep:egui-winit",
+    "dep:egui_software_backend",
+    "dep:image",
+    "dep:rfd",
+]
+
+[dependencies]
+anyhow = "1"
+bzip2 = "0.6"
+crc32fast = "1"
+egui = { version = "0.34", optional = true }
+egui-winit = { version = "0.34", optional = true, default-features = false, features = ["clipboard"] }
+egui_software_backend = { version = "0.0.3", optional = true }
+encoding_rs = "0.8"
+flate2 = "1"
+image = { version = "0.25", optional = true, default-features = false, features = [
+    "png", "jpeg", "bmp", "gif", "webp", "ico",
+] }
+lzma-rust2 = "0.25"
+rfd = { version = "0.18", optional = true, default-features = false, features = ["xdg-portal"] }
+rpassword = "7"
+sevenz-rust2 = { version = "0.30", features = ["deflate"] }
+tar = "0.4"
+tempfile = "3"
+time = { version = "0.3", features = ["local-offset", "formatting", "macros"] }
+unalz = { version = "0.3.0", path = "vendor/unalz" }
+unegg = { version = "0.3.0", path = "vendor/unegg" }
+unrar-rs = { version = "0.16.15", default-features = false, features = ["crypto-rust"] }
+walkdir = "2"
+zip = { version = "9.10", default-features = false, features = [
+    "aes-crypto", "deflate-flate2-zlib-rs", "deflate64", "bzip2", "time", "lzma", "xz", "ppmd",
+] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_UI_Shell", "Win32_Storage_FileSystem", "Win32_Foundation",
+] }
+winreg = "0.56"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 2
+strip = "symbols"

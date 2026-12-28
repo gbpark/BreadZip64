@@ -1,0 +1,7 @@
+/.work/
+/target/
+/dist/
+/*.exe
+/*.command
+/docs/사용 안내.txt
+.DS_Store
